@@ -1,9 +1,9 @@
 import fs from'node:fs';
 const J=c=>{throw[c]},Q=/^\s*([+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?)(%?)\s*$/;
 const N=v=>typeof v=='number'?v:typeof v=='boolean'?+v:v===null?0:(m=>m?+m[1]/(m[2]?100:1):J('#VALUE!'))(Q.exec(v));
-const S=v=>typeof v=='string'?v:v===null?'':typeof v=='boolean'?v?'TRUE':'FALSE':String(Number(v.toPrecision(15)));
+const S=v=>typeof v=='string'?v:v===null?'':typeof v=='boolean'?v?'TRUE':'FALSE':String(+v.toPrecision(15));
 const B=v=>typeof v=='boolean'?v:typeof v=='number'?v!==0:v===null?false:(s=>s=='true'?true:s=='false'?false:J('#VALUE!'))(v.toLowerCase());
-const D=(y,m,d)=>(Date.UTC(y,m-1,d)-Date.UTC(1970,0,1))/864e5;
+const D=(y,m,d)=>Date.UTC(y,m-1,d)/864e5;
 const C=z=>{let d=new Date(z*864e5);return[d.getUTCFullYear(),d.getUTCMonth()+1,d.getUTCDate()]};
 const P=s=>{let i=0;const W=()=>{while(s[i]==' ')i++},
 Y=()=>{W();let c=s[i];if(c=='"'){let j=++i,o='';while(j<s.length){if(s[j]=='"'){if(s[j+1]=='"'){o+='"';j+=2}else break}else o+=s[j++]}i=j+1;return['s',o]}if(c>='0'&&c<='9'){let j=i;while(s[j]>='0'&&s[j]<='9'||s[j]=='.')j++;let v=+s.slice(i,j);i=j;return['n',v]}if(c>='A'&&c<='Z'||c>='a'&&c<='z'||c=='$'){let j=i;while(s[j]&&/[A-Za-z0-9_$]/.test(s[j]))j++;let w=s.slice(i,j).toUpperCase(),m=/^\$?([A-Z])\$?(\d+)$/.exec(w);i=j;if(m){if(s[i]==':'){i++;let k=i;while(s[k]&&/[A-Za-z0-9_$]/.test(s[k]))k++;let u=s.slice(i,k).toUpperCase(),n=/^\$?([A-Z])\$?(\d+)$/.exec(u);i=k;return['R',m[1].charCodeAt(0)-65,+m[2],n[1].charCodeAt(0)-65,+n[2]]}return['r',m[1].charCodeAt(0)-65,+m[2]]}if(w=='TRUE')return['b',true];if(w=='FALSE')return['b',false];if(s[i]=='('){i++;let a=[];if(s[i]!=')')for(;;){a.push(E(0));if(s[i]==','){i++;continue}break}i++;return['f',w,a]}return['w',w]}if(c=='('){i++;let v=E(0);i++;return v}return['w','']},
